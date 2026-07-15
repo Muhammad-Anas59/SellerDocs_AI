@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+sellerdocs_backup_*.db

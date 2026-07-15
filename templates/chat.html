@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto py-10 px-4">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Ask Your Documents</h1>
+    {% if selected_kb_id and thread %}
+    <form method="POST" action="{{ url_for('clear_chat', kb_id=selected_kb_id) }}"
+          onsubmit="return confirm('Clear this conversation?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="text-sm text-red-600">New conversation</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <form method="GET" class="mb-6">
+    <select name="knowledge_base_id" onchange="this.form.submit()"
+            class="w-full border rounded px-3 py-2">
+      <option value="">Select a knowledge base</option>
+      {% for kb in knowledge_bases %}
+      <option value="{{ kb.id }}" {% if kb.id == selected_kb_id %}selected{% endif %}>{{ kb.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if thread %}
+  <div class="space-y-4 mb-8">
+    {% for msg in thread %}
+    <div class="{% if msg.role == 'user' %}text-right{% endif %}">
+      <div class="inline-block max-w-lg rounded p-3 {% if msg.role == 'user' %}bg-black text-white{% else %}bg-gray-50 border{% endif %}">
+        <p class="whitespace-pre-wrap text-left">{{ msg.content }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" class="space-y-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="knowledge_base_id" value="{{ selected_kb_id or '' }}">
+    <textarea name="question" rows="3" placeholder="e.g. What's the return window in my supplier contract?"
+              class="w-full border rounded px-3 py-2" required></textarea>
+    <button type="submit" class="bg-black text-white px-4 py-2 rounded"
+            {% if not selected_kb_id %}disabled{% endif %}>
+      Ask
+    </button>
+  </form>
+</div>
+{% endblock %}

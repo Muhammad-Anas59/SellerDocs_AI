@@ -1,0 +1,15 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+python-dotenv
+pypdf
+python-docx
+langchain-text-splitters
+langchain-google-genai
+google-genai
+faiss-cpu
+numpy
+tenacity
+gunicorn
+Flask-WTF
+Flask-Limiter

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto py-10 px-4">
+  <h1 class="text-2xl font-bold mb-6">Knowledge Bases</h1>
+
+  <form method="POST" class="flex gap-2 mb-8">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="name" placeholder="e.g. Etsy Store, Supplier Contracts"
+           class="flex-1 border rounded px-3 py-2" required>
+    <button type="submit" class="bg-black text-white px-4 py-2 rounded">Create</button>
+  </form>
+
+  <ul class="space-y-3">
+    {% for kb in knowledge_bases %}
+    <li class="border rounded p-4 flex items-center justify-between">
+      <div>
+        <p class="font-medium">{{ kb.name }}</p>
+        <p class="text-sm text-gray-500">{{ kb.documents|length }} document(s)</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="{{ url_for('upload') }}" class="text-sm text-blue-600">Upload</a>
+        <a href="{{ url_for('chat', knowledge_base_id=kb.id) }}" class="text-sm text-blue-600">Chat</a>
+        <form method="POST" action="{{ url_for('delete_knowledge_base', kb_id=kb.id) }}"
+              onsubmit="return confirm('Delete this knowledge base and its documents?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="text-sm text-red-600">Delete</button>
+        </form>
+      </div>
+    </li>
+    {% else %}
+    <p class="text-gray-500">No knowledge bases yet — create one above.</p>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

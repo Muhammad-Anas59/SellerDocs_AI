@@ -1,0 +1,12 @@
+services:
+  sellerdocs:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./sellerdocs.db:/app/sellerdocs.db
+      - ./faiss_indexes:/app/faiss_indexes
+      - ./uploads:/app/uploads
+    restart: unless-stopped

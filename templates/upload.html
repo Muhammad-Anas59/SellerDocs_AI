@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-lg mx-auto py-10 px-4">
+  <h1 class="text-2xl font-bold mb-6">Upload Document</h1>
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-4" id="upload-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div>
+      <label class="block text-sm font-medium mb-1">Knowledge Base</label>
+      <select name="knowledge_base_id" id="kb-select"
+              class="w-full border rounded px-3 py-2" required
+              onchange="document.getElementById('upload-form').submit_kb_change(this.value)">
+        <option value="">Select...</option>
+        {% for kb in knowledge_bases %}
+        <option value="{{ kb.id }}" {% if kb.id == selected_kb_id %}selected{% endif %}>{{ kb.name }}</option>
+        {% endfor %}
+      </select>
+      {% if not knowledge_bases %}
+      <p class="text-sm text-red-600 mt-1">
+        You need a knowledge base first — <a href="{{ url_for('knowledge_bases') }}" class="underline">create one</a>.
+      </p>
+      {% endif %}
+    </div>
+
+    {% if selected_kb_id %}
+    <div>
+      <label class="block text-sm font-medium mb-1">Replace existing document</label>
+      <select name="replace_document_id" class="w-full border rounded px-3 py-2">
+        <option value="">-- Upload as new document --</option>
+        {% for doc in replaceable_docs %}
+        <option value="{{ doc.id }}">{{ doc.filename }} (v{{ doc.version }})</option>
+        {% endfor %}
+      </select>
+      <p class="text-xs text-gray-500 mt-1">Leave as "new" unless this file updates one already in this knowledge base.</p>
+    </div>
+    {% endif %}
+
+    <div>
+      <label class="block text-sm font-medium mb-1">File (PDF, DOCX, TXT)</label>
+      <input type="file" name="file" accept=".pdf,.docx,.txt" class="w-full border rounded px-3 py-2" required>
+    </div>
+
+    <button type="submit" class="bg-black text-white px-4 py-2 rounded" {% if not knowledge_bases %}disabled{% endif %}>
+      Upload
+    </button>
+  </form>
+</div>
+
+<script>
+  // Reload the page with the chosen KB in the URL so the server can
+  // populate the "replace existing document" dropdown for that KB
+  document.getElementById('upload-form').submit_kb_change = function(kbId) {
+    if (kbId) {
+      window.location.href = "{{ url_for('upload') }}?knowledge_base_id=" + kbId;
+    }
+  };
+</script>
+{% endblock %}

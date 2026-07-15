@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SellerDocs AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-900">
+
+  {% if current_user.is_authenticated %}
+  <nav class="bg-white border-b">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-14">
+      <a href="{{ url_for('index') }}" class="font-bold text-lg">SellerDocs AI</a>
+
+      <div class="flex items-center gap-6 text-sm">
+        <a href="{{ url_for('index') }}"
+           class="{% if request.endpoint == 'index' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+          Home
+        </a>
+        <a href="{{ url_for('knowledge_bases') }}"
+           class="{% if request.endpoint == 'knowledge_bases' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+          Knowledge Bases
+        </a>
+        <a href="{{ url_for('upload') }}"
+           class="{% if request.endpoint == 'upload' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+          Upload
+        </a>
+        <a href="{{ url_for('chat') }}"
+           class="{% if request.endpoint == 'chat' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+          Chat
+        </a>
+        <a href="{{ url_for('evaluate') }}"
+           class="{% if request.endpoint == 'evaluate' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+          Evaluate
+        </a>
+        <a href="{{ url_for('logout') }}" class="text-gray-500 hover:text-black">Logout</a>
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+
+  <div class="max-w-5xl mx-auto px-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="pt-6 space-y-2">
+        {% for category, message in messages %}
+          <div class="border rounded p-4 text-sm
+                      {% if category == 'error' %}bg-red-50 border-red-200 text-red-800
+                      {% else %}bg-yellow-50 border-yellow-200 text-yellow-800{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  {% block content %}{% endblock %}
+
+</body>
+</html>
