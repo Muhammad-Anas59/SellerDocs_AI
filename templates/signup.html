@@ -1,13 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="bg-white p-8 rounded-lg shadow-md w-96">
-    <h1 class="text-2xl font-bold mb-4">Sign Up</h1>
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <input type="email" name="email" placeholder="Email" required class="w-full border p-2 mb-3 rounded">
-        <input type="password" name="password" placeholder="Password" required class="w-full border p-2 mb-3 rounded">
-        <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded">Sign Up</button>
-    </form>
-    <p class="mt-3 text-sm">Already have an account? <a href="/login" class="text-blue-600">Login</a></p>
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+    <div class="w-full max-w-sm">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-900">Create your account</h1>
+            <p class="text-sm text-gray-500 mt-1">Start asking questions about your documents</p>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <form method="POST" class="space-y-4">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" name="email" placeholder="you@example.com" required
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" name="password" placeholder="At least 8 characters" required
+                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition">
+                    Sign up
+                </button>
+            </form>
+        </div>
+        <p class="text-center text-sm text-gray-500 mt-6">
+            Already have an account? <a href="/login" class="text-blue-600 font-medium hover:underline">Log in</a>
+        </p>
+    </div>
 </div>
 {% endblock %}

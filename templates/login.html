@@ -1,13 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="bg-white p-8 rounded-lg shadow-md w-96">
-    <h1 class="text-2xl font-bold mb-4">Login</h1>
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <input type="email" name="email" placeholder="Email" required class="w-full border p-2 mb-3 rounded">
-        <input type="password" name="password" placeholder="Password" required class="w-full border p-2 mb-3 rounded">
-        <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded">Login</button>
-    </form>
-    <p class="mt-3 text-sm">No account? <a href="/signup" class="text-blue-600">Sign up</a></p>
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+    <div class="w-full max-w-sm">
+        <div class="text-center mb-8">
+            <h1 class="font-serif text-3xl font-semibold text-ink">Welcome back</h1>
+            <p class="text-sm text-ink/50 mt-2">Log in to SellerDocs AI</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-line">
+            <form method="POST" class="space-y-5">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wide text-ink/50 mb-1.5">Email</label>
+                    <input type="email" name="email" placeholder="you@example.com" required
+                        class="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber/50 focus:border-amber transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wide text-ink/50 mb-1.5">Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required
+                        class="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber/50 focus:border-amber transition">
+                </div>
+                <button type="submit"
+                    class="w-full bg-navy hover:bg-navy/90 text-white font-medium py-2.5 rounded-lg transition">
+                    Log in
+                </button>
+            </form>
+        </div>
+        <p class="text-center text-sm text-ink/50 mt-6">
+            Don't have an account? <a href="/signup" class="text-navy font-semibold hover:text-amber transition">Sign up</a>
+        </p>
+    </div>
 </div>
 {% endblock %}

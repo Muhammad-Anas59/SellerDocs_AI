@@ -1,26 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="max-w-2xl mx-auto py-10 px-4">
-  <h1 class="text-2xl font-bold mb-2">Welcome back, {{ current_user.email }}</h1>
-  <p class="text-gray-600 mb-8">Your document knowledge bases, at a glance.</p>
+<div class="max-w-2xl mx-auto py-12 px-4">
+  <h1 class="font-serif text-2xl font-semibold text-ink mb-1">Welcome back, {{ current_user.email }}</h1>
+  <p class="text-sm text-ink/50 mb-8">Your document knowledge bases, at a glance.</p>
 
-  <div class="flex gap-4 mb-8">
-    <a href="{{ url_for('knowledge_bases') }}" class="bg-black text-white px-4 py-2 rounded">Manage Knowledge Bases</a>
-    <a href="{{ url_for('upload') }}" class="border px-4 py-2 rounded">Upload a Document</a>
-    <a href="{{ url_for('chat') }}" class="border px-4 py-2 rounded">Ask a Question</a>
+  <div class="flex gap-3 mb-10">
+    <a href="{{ url_for('knowledge_bases') }}" class="bg-navy hover:bg-navy/90 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition">Manage Knowledge Bases</a>
+    <a href="{{ url_for('upload') }}" class="border border-line hover:border-navy text-sm font-medium px-4 py-2.5 rounded-lg transition">Upload a Document</a>
+    <a href="{{ url_for('chat') }}" class="border border-line hover:border-navy text-sm font-medium px-4 py-2.5 rounded-lg transition">Ask a Question</a>
   </div>
 
   <div class="space-y-3">
     {% for kb in knowledge_bases %}
-    <div class="border rounded p-4 flex items-center justify-between">
+    <div class="bg-white border border-line rounded-xl p-5 flex items-center justify-between">
       <div>
-        <p class="font-medium">{{ kb.name }}</p>
-        <p class="text-sm text-gray-500">{{ kb.documents|length }} document(s)</p>
+        <p class="font-medium text-ink">{{ kb.name }}</p>
+        <p class="text-xs text-ink/40 font-mono mt-0.5">{{ kb.documents|length }} document(s)</p>
       </div>
-      <a href="{{ url_for('chat', knowledge_base_id=kb.id) }}" class="text-sm text-blue-600">Ask</a>
+      <a href="{{ url_for('chat', knowledge_base_id=kb.id) }}" class="text-sm text-navy font-medium hover:text-amber transition">Ask →</a>
     </div>
     {% else %}
-    <p class="text-gray-500">No knowledge bases yet — <a href="{{ url_for('knowledge_bases') }}" class="underline">create one</a> to get started.</p>
+    <p class="text-ink/40 text-sm">No knowledge bases yet — <a href="{{ url_for('knowledge_bases') }}" class="underline font-medium text-navy">create one</a> to get started.</p>
     {% endfor %}
   </div>
 </div>

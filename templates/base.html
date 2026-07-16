@@ -5,36 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SellerDocs AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAFAF7',
+            ink: '#1C2333',
+            navy: '#2B3A67',
+            amber: '#E8A33D',
+            line: '#E2DFD6',
+          },
+          fontFamily: {
+            serif: ['Lora', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-gray-50 min-h-screen text-gray-900">
+<body class="bg-paper min-h-screen text-ink font-sans">
 
   {% if current_user.is_authenticated %}
-  <nav class="bg-white border-b">
-    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-14">
-      <a href="{{ url_for('index') }}" class="font-bold text-lg">SellerDocs AI</a>
+  <nav class="bg-white border-b border-line">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-16">
+      <a href="{{ url_for('index') }}" class="font-serif font-bold text-lg text-navy">SellerDocs <span class="text-amber">AI</span></a>
 
-      <div class="flex items-center gap-6 text-sm">
+      <div class="flex items-center gap-1 text-sm">
         <a href="{{ url_for('index') }}"
-           class="{% if request.endpoint == 'index' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+           class="px-3 py-2 rounded-md {% if request.endpoint == 'index' %}bg-navy text-white{% else %}text-ink/60 hover:text-navy hover:bg-paper{% endif %} transition">
           Home
         </a>
         <a href="{{ url_for('knowledge_bases') }}"
-           class="{% if request.endpoint == 'knowledge_bases' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+           class="px-3 py-2 rounded-md {% if request.endpoint == 'knowledge_bases' %}bg-navy text-white{% else %}text-ink/60 hover:text-navy hover:bg-paper{% endif %} transition">
           Knowledge Bases
         </a>
         <a href="{{ url_for('upload') }}"
-           class="{% if request.endpoint == 'upload' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+           class="px-3 py-2 rounded-md {% if request.endpoint == 'upload' %}bg-navy text-white{% else %}text-ink/60 hover:text-navy hover:bg-paper{% endif %} transition">
           Upload
         </a>
         <a href="{{ url_for('chat') }}"
-           class="{% if request.endpoint == 'chat' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+           class="px-3 py-2 rounded-md {% if request.endpoint == 'chat' %}bg-navy text-white{% else %}text-ink/60 hover:text-navy hover:bg-paper{% endif %} transition">
           Chat
         </a>
         <a href="{{ url_for('evaluate') }}"
-           class="{% if request.endpoint == 'evaluate' %}text-black font-medium{% else %}text-gray-500 hover:text-black{% endif %}">
+           class="px-3 py-2 rounded-md {% if request.endpoint == 'evaluate' %}bg-navy text-white{% else %}text-ink/60 hover:text-navy hover:bg-paper{% endif %} transition">
           Evaluate
         </a>
-        <a href="{{ url_for('logout') }}" class="text-gray-500 hover:text-black">Logout</a>
+        <a href="{{ url_for('logout') }}" class="ml-2 px-3 py-2 text-ink/50 hover:text-red-600 transition">Logout</a>
       </div>
     </div>
   </nav>
@@ -45,9 +67,9 @@
       {% if messages %}
         <div class="pt-6 space-y-2">
         {% for category, message in messages %}
-          <div class="border rounded p-4 text-sm
+          <div class="border rounded-lg px-4 py-3 text-sm font-medium
                       {% if category == 'error' %}bg-red-50 border-red-200 text-red-800
-                      {% else %}bg-yellow-50 border-yellow-200 text-yellow-800{% endif %}">
+                      {% else %}bg-amber/10 border-amber/40 text-amber-900{% endif %}">
             {{ message }}
           </div>
         {% endfor %}
