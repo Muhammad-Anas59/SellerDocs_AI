@@ -4,6 +4,19 @@ An AI-powered document assistant for e-commerce sellers. Upload supplier contrac
 
 Built as a Retrieval-Augmented Generation (RAG) app for solo and small Shopify, Amazon, and Etsy sellers — an affordable, self-serve alternative to enterprise procurement suites.
 
+**Repo:** https://github.com/Muhammad-Anas59/SellerDocs_AI
+
+## Screenshots
+
+| | |
+|---|---|
+| **Login** | ![Login](Project%20Images/Login_Page.png) |
+| **Home** | ![Home](Project%20Images/Home_Screen.png) |
+| **Knowledge Bases** | ![Knowledge Bases](Project%20Images/Knowledge_Bases.png) |
+| **Upload** | ![Upload](Project%20Images/Upload_Screen.png) |
+| **Chat** | ![Chat](Project%20Images/Chat_Screen.png) |
+| **Evaluation** | ![Evaluation](Project%20Images/Evaluation_Screen.png) |
+
 ## Features
 
 - **Multiple knowledge bases per user** — organize documents by topic (e.g. "Supplier Contracts", "Etsy Policies") so searches stay scoped and relevant
@@ -46,6 +59,7 @@ When you ask a question, it's embedded the same way and used to search that know
     templates/              Jinja2 templates (base layout + one per page)
     faiss_indexes/          Per-knowledge-base FAISS index and metadata files (created at runtime)
     uploads/                Uploaded document files (created at runtime)
+    Project Images/         Screenshots used in this README
     Dockerfile              Container build definition
     docker-compose.yml      Local multi-container orchestration
 
@@ -55,7 +69,10 @@ When you ask a question, it's embedded the same way and used to search that know
 
 ### Option 1: Run locally with Python
 
-Clone or copy the project, then from the project root:
+Clone the repo, then from the project root:
+
+    git clone https://github.com/Muhammad-Anas59/SellerDocs_AI.git
+    cd SellerDocs_AI
 
     python -m venv .venv
     .venv\Scripts\activate          # Windows
@@ -78,7 +95,7 @@ Visit http://127.0.0.1:5000. The database and FAISS index folders are created au
 
 With the same `.env` file created as above:
 
-    docker-compose up --build
+    docker compose up --build
 
 Visit http://localhost:5000.
 
@@ -97,4 +114,4 @@ Visit http://localhost:5000.
 - [x] Evaluation module
 - [x] Security hardening (CSRF, rate limiting, secure cookies)
 - [x] Docker packaging
-- [ ] Production WSGI deployment
+- [ ] Production deployment
