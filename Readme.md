@@ -12,6 +12,7 @@ Built as a Retrieval-Augmented Generation (RAG) app for solo and small Shopify, 
 - **Document-change tracking** — replace an outdated document with a new version; old content is removed from search, not just superseded
 - **Evaluation module** — define test questions with expected sources/keywords, run them against the live pipeline, and track retrieval accuracy over time
 - **Rate-limit aware** — respects Gemini's free-tier token-per-minute limits automatically, with retry-with-backoff on transient errors
+- **Security hardened** — CSRF protection, rate-limited auth endpoints, secure session cookies, and enforced password strength
 
 ## Tech stack
 
@@ -19,13 +20,16 @@ Built as a Retrieval-Augmented Generation (RAG) app for solo and small Shopify, 
 |---|---|
 | Backend | Flask (Python) |
 | Frontend | Jinja2 templates + Tailwind CSS (CDN, no build step) |
-| LLM | Google Gemini API (`gemini-3.5-flash`) |
-| Embeddings | Google Gemini API (`gemini-embedding-001`) |
+| LLM | Google Gemini API (gemini-3.5-flash) |
+| Embeddings | Google Gemini API (gemini-embedding-001) |
 | Vector store | FAISS (per-knowledge-base index files) |
 | Database | SQLite via Flask-SQLAlchemy |
 | Auth | Flask-Login |
+| Security | Flask-WTF (CSRF), Flask-Limiter (rate limiting) |
 | Text extraction | pypdf (PDF), python-docx (Word), plain read (TXT) |
 | Chunking | langchain-text-splitters (RecursiveCharacterTextSplitter) |
+| Containerization | Docker |
+| Deployment | Render |
 
 ## How it works
 
@@ -35,49 +39,54 @@ When you ask a question, it's embedded the same way and used to search that know
 
 ## Project structure
 
-```
-config.py           Loads .env, sets SECRET_KEY, GEMINI_API_KEY, database URI
-models.py            SQLAlchemy models: User, KnowledgeBase, Document, Message, EvalCase, EvalResult
-utils.py              Core RAG logic: text extraction, chunking, embedding, FAISS indexing, search, answer generation
-app.py                Flask routes: auth, knowledge bases, upload, chat, evaluate
-templates/            Jinja2 templates (base layout + one per page)
-faiss_indexes/        Per-knowledge-base FAISS index and metadata files (created at runtime)
-uploads/              Uploaded document files (created at runtime)
-```
+    config.py             Loads .env, sets SECRET_KEY, GEMINI_API_KEY, database URI
+    models.py              SQLAlchemy models: User, KnowledgeBase, Document, Message, EvalCase, EvalResult
+    utils.py                Core RAG logic: text extraction, chunking, embedding, FAISS indexing, search, answer generation
+    app.py                  Flask routes: auth, knowledge bases, upload, chat, evaluate
+    templates/              Jinja2 templates (base layout + one per page)
+    faiss_indexes/          Per-knowledge-base FAISS index and metadata files (created at runtime)
+    uploads/                Uploaded document files (created at runtime)
+    Dockerfile              Container build definition
+    docker-compose.yml      Local multi-container orchestration
 
 ## Setup
 
-**Requirements:** Python 3.11+, a Google Gemini API key ([aistudio.google.com](https://aistudio.google.com))
+**Requirements:** Python 3.11+, a Google Gemini API key (aistudio.google.com)
 
-```bash
-# clone or copy the project, then from the project root:
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS/Linux
+### Option 1: Run locally with Python
 
-pip install -r requirements.txt
-```
+Clone or copy the project, then from the project root:
+
+    python -m venv .venv
+    .venv\Scripts\activate          # Windows
+    # source .venv/bin/activate     # macOS/Linux
+
+    pip install -r requirements.txt
 
 Create a `.env` file in the project root:
 
-```
-SECRET_KEY=your-random-secret-key
-GEMINI_API_KEY=your-gemini-api-key
-```
+    SECRET_KEY=your-random-secret-key
+    GEMINI_API_KEY=your-gemini-api-key
 
 Run the app:
 
-```bash
-python app.py
-```
+    python app.py
 
-Visit `http://127.0.0.1:5000`. The database and FAISS index folders are created automatically on first run.
+Visit http://127.0.0.1:5000. The database and FAISS index folders are created automatically on first run.
+
+### Option 2: Run with Docker
+
+With the same `.env` file created as above:
+
+    docker-compose up --build
+
+Visit http://localhost:5000.
 
 ## Known limitations
 
-- Gemini's free tier enforces a tokens-per-minute limit on embeddings; large document uploads may pause briefly to stay under it. See `utils.py`'s rate limiter for details.
-- FAISS's `IndexFlatL2` doesn't support deleting individual vectors — replacing a document rebuilds that knowledge base's entire index rather than patching it in place. Fine at small-to-medium scale, worth revisiting if a knowledge base grows very large.
-- This is a development server (`app.run(debug=True)`) — not intended for production traffic as-is.
+- Gemini's free tier enforces a tokens-per-minute limit on embeddings; large document uploads may pause briefly to stay under it. See utils.py's rate limiter for details.
+- FAISS's IndexFlatL2 doesn't support deleting individual vectors — replacing a document rebuilds that knowledge base's entire index rather than patching it in place. Fine at small-to-medium scale, worth revisiting if a knowledge base grows very large.
+- SQLite and FAISS index files are stored on local disk — on ephemeral hosting (e.g. free-tier Render), data may not persist across restarts unless backed by persistent storage or a managed database.
 
 ## Roadmap
 
@@ -86,5 +95,6 @@ Visit `http://127.0.0.1:5000`. The database and FAISS index folders are created 
 - [x] Cross-document reasoning
 - [x] Document-change tracking
 - [x] Evaluation module
-- [ ] Docker packaging
+- [x] Security hardening (CSRF, rate limiting, secure cookies)
+- [x] Docker packaging
 - [ ] Production WSGI deployment
