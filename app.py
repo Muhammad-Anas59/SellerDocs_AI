@@ -417,6 +417,23 @@ def delete_eval_case(case_id):
     db.session.commit()
     return redirect(url_for("evaluate", knowledge_base_id=kb_id))
 
+@app.route("/documents/<int:doc_id>/delete", methods=["POST"])
+@login_required
+def delete_document(doc_id):
+    doc = Document.query.filter_by(id=doc_id, user_id=current_user.id).first_or_404()
+    kb = KnowledgeBase.query.filter_by(id=doc.knowledge_base_id, user_id=current_user.id).first_or_404()
+
+    remove_document_from_index(kb, doc.id, doc.filename)
+
+    if os.path.exists(doc.filepath):
+        os.remove(doc.filepath)
+
+    db.session.delete(doc)
+    db.session.commit()
+
+    flash(f"'{doc.filename}' deleted from '{kb.name}'.", "success")
+    return redirect(url_for("knowledge_bases"))
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
